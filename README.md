@@ -1,17 +1,59 @@
 # Sentiment Analysis Studio
 
-A small Streamlit NLP demo using TF-IDF features and Logistic Regression.
+A machine learning application that classifies text as Positive or Negative using Natural Language Processing (NLP).
 
-## Run
-```bash
-python -m venv .venv
-# macOS/Linux: source .venv/bin/activate
-# Windows: .venv\\Scripts\\activate
-pip install -r requirements.txt
-streamlit run app.py
-```
+## Overview
+An educational project built with Python, Streamlit and Scikit-learn to demonstrate text classification.
 
-## Important limitation
-The app uses a tiny illustrative training set embedded in the code so it runs immediately. It is not representative or validated. Replace it with a documented dataset and evaluate precision, recall, F1-score, and a confusion matrix before making performance claims.
+## Features
+- Interactive text input
+- Positive and Negative sentiment classification
+- TF-IDF text vectorization
+- Logistic Regression classifier
+- Estimated confidence display
+- Streamlit interface
 
-Portfolio starter project: review, customize, and understand the code before presenting it as your own work.\n
+## Technologies Used
+- Python
+- Streamlit
+- Scikit-learn
+- TF-IDF
+- Logistic Regression
+
+## How It Works
+1. User enters text.
+2. TF-IDF converts text into numerical features.
+3. Logistic Regression predicts sentiment.
+4. The application displays the prediction and estimated confidence.
+
+## Installation
+Clone the repository and enter its folder:
+
+    git clone https://github.com/dure-rija-ali/sentiment-analysis-studio.git
+    cd sentiment-analysis-studio
+
+Install dependencies:
+
+    pip install -r requirements.txt
+
+Run the application:
+
+    streamlit run app.py
+
+## Project Structure
+- app.py
+- README.md
+- requirements.txt
+
+## Limitations
+This project uses a tiny illustrative dataset. It is intended for educational demonstration, not reliable real-world sentiment analysis.
+
+## Future Improvements
+- Use a larger labelled dataset.
+- Support neutral sentiment.
+- Add model evaluation metrics.
+- Add data visualizations.
+
+## Author
+Rija Ali  
+AI & Machine Learning Developer

@@ -1,29 +1,80 @@
 import streamlit as st
-from sklearn.pipeline import Pipeline
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
+from sklearn.pipeline import Pipeline
 
-X = ["I loved this product", "excellent and helpful service", "wonderful experience",
-     "I hate this product", "terrible and disappointing service", "awful experience",
-     "The meeting starts at ten", "I received the package today"]
-y = ["Positive", "Positive", "Positive", "Negative", "Negative", "Negative", "Neutral", "Neutral"]
-
-@st.cache_resource
-def model():
-    pipe = Pipeline([("tfidf", TfidfVectorizer(ngram_range=(1, 2), stop_words="english")),
-                     ("clf", LogisticRegression(max_iter=1000))])
-    return pipe.fit(X, y)
+st.set_page_config(
+    page_title="Sentiment Analysis Studio",
+    page_icon="💬",
+    layout="centered"
+)
 
 st.title("Sentiment Analysis Studio")
-st.write("Classify a short text as positive, negative, or neutral.")
-text = st.text_area("Enter a review or comment")
-if st.button("Analyze"):
-    if not text.strip():
-        st.warning("Enter some text first.")
+st.write("Analyze the sentiment of a text using Machine Learning.")
+
+st.info(
+    "Educational demo using a tiny illustrative dataset. "
+    "Predictions are not reliable real-world measurements."
+)
+
+texts = [
+    "I love this product",
+    "This is amazing and wonderful",
+    "I am very happy",
+    "Excellent experience",
+    "I really enjoyed this",
+    "This is fantastic",
+    "I hate this product",
+    "This is terrible",
+    "I am very disappointed",
+    "Worst experience ever",
+    "I do not like this",
+    "This is awful"
+]
+
+labels = [
+    "Positive", "Positive", "Positive",
+    "Positive", "Positive", "Positive",
+    "Negative", "Negative", "Negative",
+    "Negative", "Negative", "Negative"
+]
+
+model = Pipeline([
+    ("tfidf", TfidfVectorizer()),
+    ("classifier", LogisticRegression())
+])
+
+model.fit(texts, labels)
+
+st.subheader("Try Sentiment Analysis")
+
+user_text = st.text_area(
+    "Enter your text:",
+    placeholder="Example: I really love this experience!"
+)
+
+if st.button("Analyze Sentiment"):
+    if not user_text.strip():
+        st.warning("Please enter some text first.")
     else:
-        m = model()
-        st.subheader(m.predict([text])[0])
-        for label, score in zip(m.classes_, m.predict_proba([text])[0]):
-            st.write(f"{label}: {score:.1%}")
-            st.progress(float(score))
-        st.warning("This demo uses a tiny illustrative dataset. It is not a validated model; predictions are not reliable real-world measurements.")\n
+        prediction = model.predict([user_text])[0]
+        probabilities = model.predict_proba([user_text])[0]
+        confidence = max(probabilities) * 100
+
+        st.subheader("Analysis Result")
+
+        if prediction == "Positive":
+            st.success("Sentiment: Positive 😊")
+        else:
+            st.error("Sentiment: Negative")
+
+        st.metric("Model Confidence", f"{confidence:.2f}%")
+
+        st.caption(
+            "Confidence is the model's estimated probability, "
+            "not a guarantee of prediction accuracy."
+        )
+
+st.divider()
+st.caption("Built with Python, Streamlit and Scikit-learn.")
+
