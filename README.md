@@ -1,59 +1,89 @@
+
 # Sentiment Analysis Studio
 
-A machine learning application that classifies text as Positive or Negative using Natural Language Processing (NLP).
+A machine learning application that classifies text sentiment as Positive or Negative using Natural Language Processing (NLP).
 
 ## Overview
-An educational project built with Python, Streamlit and Scikit-learn to demonstrate text classification.
+
+Sentiment Analysis Studio is an educational project developed using Python, Streamlit, and Scikit-learn. It demonstrates how machine learning can be used to identify sentiment in textual data.
+
+Users can enter a sentence and receive a sentiment prediction along with the model's estimated confidence.
 
 ## Features
+
 - Interactive text input
 - Positive and Negative sentiment classification
 - TF-IDF text vectorization
 - Logistic Regression classifier
-- Estimated confidence display
-- Streamlit interface
+- Estimated prediction confidence
+- Interactive Streamlit interface
 
 ## Technologies Used
+
 - Python
 - Streamlit
 - Scikit-learn
-- TF-IDF
+- Natural Language Processing (NLP)
+- TF-IDF Vectorization
 - Logistic Regression
 
 ## How It Works
-1. User enters text.
-2. TF-IDF converts text into numerical features.
-3. Logistic Regression predicts sentiment.
-4. The application displays the prediction and estimated confidence.
 
-## Installation
-Clone the repository and enter its folder:
+1. The user enters a sentence or text.
+2. TF-IDF converts the text into numerical features.
+3. Logistic Regression predicts the sentiment.
+4. The application displays the predicted sentiment.
+5. The model displays its estimated prediction confidence.
 
-    git clone https://github.com/dure-rija-ali/sentiment-analysis-studio.git
-    cd sentiment-analysis-studio
+## Installation and Setup
 
-Install dependencies:
+### 1. Clone the repository
 
-    pip install -r requirements.txt
+```bash
+git clone https://github.com/dure-rija-ali/sentiment-analysis-studio.git
+cd sentiment-analysis-studio
+```
 
-Run the application:
+### 2. Install dependencies
 
-    streamlit run app.py
+```bash
+pip install -r requirements.txt
+```
+
+### 3. Run the application
+
+```bash
+streamlit run app.py
+```
 
 ## Project Structure
-- app.py
-- README.md
-- requirements.txt
+
+```text
+sentiment-analysis-studio/
+│
+├── app.py
+├── requirements.txt
+└── README.md
+```
 
 ## Limitations
-This project uses a tiny illustrative dataset. It is intended for educational demonstration, not reliable real-world sentiment analysis.
+
+This project uses a small illustrative dataset containing 12 text examples. It is intended for educational demonstration and is not suitable for reliable real-world sentiment analysis.
+
+The displayed confidence represents the model's estimated probability and does not guarantee prediction accuracy.
 
 ## Future Improvements
-- Use a larger labelled dataset.
-- Support neutral sentiment.
+
+- Train on a larger labelled dataset.
+- Introduce neutral sentiment classification.
 - Add model evaluation metrics.
+- Improve text preprocessing.
 - Add data visualizations.
 
 ## Author
-Rija Ali  
+
+**Rija Ali**
+
 AI & Machine Learning Developer
+
+[GitHub Profile](https://github.com/dure-rija-ali)
